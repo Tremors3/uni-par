@@ -1,0 +1,66 @@
+INSTALLAZIONE di QEMU/KVM per MARIONNETTE
+
+Virtmanager - Util consigliata dal prof per l'hosting di marionette
+
+Links utili:
+https://www.marionnet.org/site/index.php/en/project
+https://secloud.ing.unimore.it/shared/ferr/par/2425/
+Username: PAR2425
+Password: dieMiephie3b
+https://wiki.archlinux.org/title/QEMU
+https://wiki.archlinux.org/title/Libvirt
+
+PROCEDURA DI INSTALLAZIONE QEMU/KVM
+
+1. Installare i seguenti pacchetti (qemu-base)
+$ sudo pacman -S qemu virt-manager virt-viewer dnsmasq vde2 bridge-utils openbsd-netcat libguestfs libvirt
+
+2. Avviare ed abilitare i servizi necessari:
+$ sudo systemctl start libvirtd.service
+$ sudo systemctl enable libvirtd.service
+
+3. Modificare il file di configurazione:
+$ vim /etc/libvirt/libvirtd.conf
+unix_sock_group = "libvirt"
+unix_sock_ro_perms = "0777"
+unix_sock_rw_perms = "0770"
+
+4. Aggiungere i gruppi necessari al proprio utente:
+$ sudo usermod -aG libvirt tremore
+
+5. Riavviare il servizio:
+$ sudo systemctl restart libvirtd.service
+
+6. Avviare l'interfaccia grafica di virt-manager:
+$ virt-manager
+
+PROCEDURA DI SETUP DELLA MACCHINA MARIONNET
+
+1. Scaricare il .tar al seguente link:
+https://secloud.ing.unimore.it/shared/ferr/par/2425/
+Username: PAR2425
+Password: dieMiephie3b
+
+2. Spacchettare il .tar passatoci dal prof e muoverlo nella nuova destinazione:
+$ tar -xvf debian12-marionnet.tgz
+$ mv ./debian12-marionnet.qcow2 /var/lib/libvirt/images/debian12-marionnet.qcow2
+Il volume virtuale di Marionnet pesa ben 50GB.
+
+3. Apri virt-manager > clicca sull'icona crea una nuova macchina virtuale
+$ virt-manager
+
+2. Il wizard "New VM" si aprirà. Seleziona "Importing existing disk image" > Clicca "Foward"
+
+3. Seleziona il percorso dell'immagine ".qcow2" > Seleziona il sistema operativo che vuoi instalare "Generic Linux (2022)" > Clicca "Forward"
+
+4. Seleziona la memoria e CPU per la nuova VM > Clicca "Forward"
+2 CPU
+4096 RAM
+
+5. Scrivi il nome della VM > Clicca "Finish". Trova la nuova VM in virt-manager e puoi provare ad avviarla.
+
+Attivare la rete dopo aver selezionato la macchina virtuale.
+Settings:   Edit > Connection Details > Virtual Networks
+
+Size:       50GB
+Location:   /var/lib/libvirt/images/debian12-marionnet.qcow2

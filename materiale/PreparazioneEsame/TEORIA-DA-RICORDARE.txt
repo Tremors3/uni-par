@@ -1,0 +1,6 @@
+
+TEORIA DA RICONTROLLARE
+
+    1. IGP - EGP | Link State Protocol (Dijkstra, ospf) - Distance Vector Protocol (rip, bellman-ford) | RIP - OSPF -  BGP
+
+    2. TCP - Algoritmi di Controllo di Congestione

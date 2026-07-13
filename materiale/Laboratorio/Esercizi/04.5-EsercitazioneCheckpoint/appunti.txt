@@ -1,0 +1,258 @@
+CHECKPOINT 2
+
+AGGIUNTE RISPETTO AL CHECKPOINT PRECEDENTE
+
+R3
+
+```bash
+auto eth0 eth1
+iface eth0 inet static
+  address 192.168.1.254/24
+  post-up route add -net 192.168.0.0/24 gw 192.168.1.3
+iface eth1 inet static
+  address 192.168.2.253/24
+  gateway 192.168.2.254
+```
+
+CONFIGURAZIONE NUOVI HOST E ROUTERS
+
+H2
+
+```bash
+auto eth0
+iface eth0 inet static
+  address 192.168.2.1/24
+  gateway 192.168.2.254
+  # NETWORKS
+  #post-up route add -net 192.168.0.0/24 gw 192.168.2.253
+  #post-up route add -net 192.168.1.0/24 gw 192.168.2.253
+  # AGGREGATE
+  post-up route add -net 192.168.0.0/23 gw 192.168.2.253
+```
+
+R4
+
+```bash
+auto eth0 eth1
+iface eth0 inet static
+  address 192.168.2.254/24
+  # AGGREGATE
+  post-up route add -net 192.168.0.0/23 gw 192.168.2.253
+iface eth1 inet static
+  address 1.1.1.1/32
+  post-up route add -host 3.3.3.3 dev eth1
+```
+```bash
+vim /etc/sysctl.conf
+"""
+net.ipv4.ip_forward=1
+"""
+```
+
+EXT
+
+```bash
+auto eth0
+iface eth0 inet static
+  address 3.3.3.3/32
+  post-up route add -host 1.1.1.1 dev eth0
+```
+
+CONFIGURAZIONE DI NATTING MASQUERADE
+
+R4
+
+```bash
+# LAN 1,2,3 AGGREGATE
+iptables -t nat -A POSTROUTING -o eth1 -s 192.168.0.0/23 -j MASQUERADE
+# LAN 3
+iptables -t nat -A POSTROUTING -o eth1 -s 192.168.2.0/24 -j MASQUERADE
+```
+```bash
+iptables-save > /etc/iptables/rules.v4
+```
+
+PER TESTING UTILIZZARE COMANDI ping, tcpdump, traceroute.
+
+
+
+
+
+
+
+
+
+
+CHECKPOINT 2
+
+MODIFICARE METTENDO INTERFACCIA PRECEDENTE CON INTERFACCIA MODIFICATA
+
+VALN1 (VID 10):
+    H1:         port 1 - ACCESS LINK
+    R1 eth0.10: port 2 - TRUNK
+    R2 eth0.10: port 3 - TRUNK
+
+VLAN2 (VID 20):
+    R1 eth1.20: port 2 - TRUNK
+    R2 eth1.20: port 3 - TRUNK
+    R3 eth0.20: port 4 - TRUNK
+
+VLAN3 (VID 30):
+    H2:         port 5 - ACCESS LINK
+    R3 eth1.30: port 4 - TRUNK
+    R4 eth0.30: port 6 - TRUNK  (MEGLIO TRUNK O ACCESS LINK?)
+
+E' meglio settare le porte di LAN2 a TRUNK!
+
+### Configurazione Switch `s1`
+
+```bash
+# Creazione delle due VLAN
+(switch) VDE$ vlan/create 10
+(switch) VDE$ vlan/create 20
+(switch) VDE$ vlan/create 30
+
+# Configurazione porte per gli host (access-link)
+# H1
+(switch) VDE$ port/setvlan 1 10
+# H2
+(switch) VDE$ port/setvlan 5 30
+
+# Configurazione porte per il router (trunk)
+(switch) VDE$ vlan/addport 10 2
+(switch) VDE$ vlan/addport 10 3
+
+(switch) VDE$ vlan/addport 20 2
+(switch) VDE$ vlan/addport 20 3
+(switch) VDE$ vlan/addport 20 4
+
+(switch) VDE$ vlan/addport 30 4
+(switch) VDE$ vlan/addport 30 6
+```
+
+Aggiunta delle reti trunk...
+
+MODIFICARE ANCHE I POST-UP ROUTE ... DEV (es. da eth0 a eth0.10). (Nel caso ci siano!)
+
+R1
+
+```bash
+auto eth0.10 eth0.20
+iface eth0.10 inet static
+  address 192.168.0.2/24
+iface eth0.20 inet static
+  address 192.168.1.2/24
+  gateway 192.168.1.3
+```
+
+R2
+
+```bash
+auto eth0.10 eth0.20
+iface eth0.10 inet static
+  address 192.168.0.3/24
+iface eth0.20 inet static
+  address 192.168.1.3
+  gateway 192.168.1.254
+```
+
+R3
+
+```bash
+auto eth0.20 eth0.30
+iface eth0.20 inet static
+  address 192.168.1.254/24
+  post-up route add -net 192.168.0.0/24 gw 192.168.1.3
+iface eth0.30 inet static
+  address 192.168.2.253/24
+  gateway 192.168.2.254
+```
+
+R4
+
+MEGLIO TRUNK O ACCESS LINK?
+
+```bash
+auto eth0.30 eth1
+iface eth0.30 inet static
+  address 192.168.2.254/24
+  # AGGREGATE
+  post-up route add -net 192.168.0.0/23 gw 192.168.2.253
+iface eth1 inet static
+  address 1.1.1.1/32
+  post-up route add -host 3.3.3.3 dev eth1
+```
+
+TESTARE UTILIZZANDO ARPING (non ping, non serve in questo caso).
+
+
+
+
+
+
+
+
+
+
+
+
+CHECKPOINT 4
+
+Devo creare una ulteriore vlan...
+
+### Configurazione Switch `s1`
+
+```bash
+# Creazione delle due VLAN
+(switch) VDE$ vlan/create 100
+
+# Configurazione 
+(switch) VDE$ vlan/addport 100 7
+
+# switch2
+#SERVE UN COLLEGAMENTO TRUNK
+
+```
+
+Devo aggiungere una vlan e quindi anche aggiungere un'interfaccia virtuale su R4.
+
+Inoltre ricorda che i due switch devono essere collegati tramite tramite TRUNK.
+
+...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHECKPOINT 4 POLICY
+
+...
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ALL'ESAME IL PROF CI CONSEGNA SOLAMENTE L'INFRASTRUTTURA FISICA, NON CI DA QUELLA LOGICA. QUINDI E' MEGLIO CHE CI PORTIAMO CARTA E PENNA E SCHEMATIZZIAMO L'INTERFACCIA LOGICA!

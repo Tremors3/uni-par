@@ -1,0 +1,1 @@
+[IGP e EGP](https://www.computernetworkingnotes.com/ccna-study-guide/igp-egp-and-autonomous-system-explained.html)

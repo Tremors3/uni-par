@@ -1,0 +1,6 @@
+
+# Slide della teoria da non caricare
+*.slides.*
+
+# File temporanei
+*.tmp.*

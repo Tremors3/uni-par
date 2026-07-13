@@ -1,0 +1,39 @@
+  +---+ 
+  |___|     Host
+ /_____\
+
+⠀⠀⠀⣀⡀⠀⢀⠀⠀⠀
+⠀⣀⠚⠀⠁⠈⠀⠹⣄⠀
+⠸⣀⡀⠀⠀⠀⠀⢀⡸⠃  Internet Simulato
+⠀⠀⠳⠴⠒⠶⠞⠁⠀⠀
+
++-------+
+|...  ° |   Router
++-------+
+
++-------+
+|  ===  |   Switch
++-------+
+
+Linee orizzontali:
+
+─ (U+2500): Linea orizzontale lunga.
+━ (U+2501): Linea orizzontale lunga doppia.
+─ (U+2015): Trattino lungo.
+
+Linee verticali:
+
+│ (U+2502): Linea verticale lunga.
+┃ (U+2503): Linea verticale lunga doppia.
+
+Angoli:
+
+┐ (U+2510): Angolo in alto a destra.
+┌ (U+250C): Angolo in alto a sinistra.
+└ (U+2514): Angolo in basso a sinistra.
+┌ (U+2518): Angolo in basso a destra.
+
+Altri Angoli:
+┌ ┐
+
+└ ┘

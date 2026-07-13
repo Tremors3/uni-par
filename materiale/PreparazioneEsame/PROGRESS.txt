@@ -1,0 +1,116 @@
+ARGOMENTI
+
+1. TEORIA
+
+    INTRODUZIONE
+    - [x] - 01-Reti-Protocolli-Stack.pdf
+
+    ETHERNET (entro 31/dicembre)
+    - [x] - 02a-H2N-Ethernet_bw.pdf
+    - [x] - 02b-H2N-architetture_bw.pdf
+    - [x] - 02c-H2N-Appendici-Infrastrutture-Cablaggi_bw
+
+    INTERNET (entro 3/gennaio)
+    - [x] - 04-LivelloTrasporto_parte1_bw.pdf
+    - [x] - 04-LivelloTrasporto_parte2_bw.pdf
+    - [x] - 04-LivelloTrasporto_parte3_bw.pdf
+    - [x] - 04-LivelloTrasporto_parte4_bw.pdf
+
+    TRASPORTO (entro 6/gennaio)
+
+    APPLICATION (entro 8/gennaio)
+
+    ULTIMI ARGOMENTI (entro 12/gennaio)
+
+------------------------------------------------
+
+LABORATORIO
+
+1. TEORIA
+
+    ETHERNET
+    - [x] - 1-first_network_soluzioni.pdf
+    - [x] - 1-first_network.pdf
+    - [x] - 2-hub_switch_bridge.pdf
+    
+    INTERNET
+    - [x] - 3a-routing-linux.pdf
+    - [x] - 3b1-classless-ip.pdf
+    - [x] - 3b2-classless-ip-esercizi-consegna.pdf
+    - [x] - 3b3-classless-ip-esercizi-soluzioni.pdf
+    - [x] - 3c1-routing-esercizio-consegna.pdf
+    - [x] - 3c2-routing-esercizio-soluzione.pdf
+    - [x] - 3d-icmp.pdf
+    - [n] - 3e-simulazione-internet-marionnet.pdf
+    - [x] - 3f-routing-gerarchico.pdf
+    - [x] - 3g-ip-multipli-alias.pdf
+    - [x] - 4a-vlan.pdf
+    - [x] - 4b-vlan-esercizio1-consegna.pdf
+    - [x] - 4b-vlan-esercizio1-soluzioni.pdf
+    - [x] - 4c-vlan-esercizio2-consegna.pdf
+    - [x] - 5a-nat-iptables.pdf
+    - [x] - 5b-nat-iptables-esercizio1-consegna.pdf
+    - [x] - 5b-nat-iptables-esercizio1-soluzione.pdf
+    - [x] - 6a-firewall.pdf
+    - [x] - 6b-firewall-esercizio1-consegna.pdf
+    - [x] - 6b-firewall-esercizio2-consegna.pdf
+    - [x] - 6c-esercizio-checkpoint.pdf
+    - [x] - 7-dhcp.pdf
+    - [n] - a-introduction_to_uml.pdf
+
+2. ESERCIZI
+
+    ETHERNET
+    - [x] - es1-Assegnazione-IP-due-Host.md
+    - [x] - es2-Osservazione-di-ARP-Request-e-Reply.md
+    - [x] - es3-arping-ad-interfaccia-di-altra-rete.md
+    - [x] - es4-arp-request-a-molteplici-interfacce-stessa-macchina.md
+    - [x] - es5-configurazione-bridge-tra-3-host.md
+
+    INTERNET
+    - [x] - es1-scenario-semplice-router-config-temp.md
+    - [x] - es2-scenario-semplice-2-router-config-perm.md
+    - [x] - es3-calcolo-indirizzi-ip.md
+    - [x] - es4-subnetting-e-supernetting.md
+    - [x] - es5-esercitazione-2routers-3lan-3hosts.md
+    - [x] - es6-esercitazione-rete-aziendale-semplice.md
+    - [x] - es7-esperimento-host-diverso.md
+    - [x] - es8-esercitazione-complessa-routing-gerarchico.md
+    - [x] - es9-dominio-ethernet-condiviso-tra-sottoreti-separate.md
+    - [x] - es10-esperimento-2vlan-1router.md
+    - [x] - es11-esercitazione-2vlan-no-router.md
+    - [x] - es12-esercitazione-3vlan-no-router.md
+
+    TRANSPORT
+    - [x] - es1-esercitazione-iptables.md
+    - [x] - es2-firewalling-ip-pubblici-no-nat.md
+    - [x] - es3-firewalling-ip-privati-con-nat-PARZIALE.md
+
+    APPLICATION
+    - [x] - es1-dhcp-scenario1.md
+    - [x] - es2-dhcp-scenario2.md
+
+    CHECKPOINT
+    - [x] - checkpoint-1-2-3.md
+    - [x] - checkpoint4.md
+
+    EXAM SIMULATIONS
+    - [x] - exam-simulation1.md
+    - [x] - exam-simulation2.md
+    - [x] - exam-simulation3.md
+    - [x] - exam-simulation4.md
+
+NOTE SUGLI ESERCIZI
+
+    - AVVIARE INTERFACCIA PER VLAN: Quando sto impostando le interfacce trunk di delle vlan su un router, devo ricordarmi di avviare l'interfaccia delle vlan! (ifconfig <iface> up).
+
+    - IMPOSTAZIONE VLAN SWITCH: Devo ricordare che è possibile configurare le vlan sugli switch direttamente dalla configurazione modificabile su marionet, nelle impostazioni dello switch stesso. In quel file sono presenti suggerimenti riguardo ai comandi da utilizzare! Inoltre i collegamenti tra switch devono avvenire in trunk! Tramite arping si invia una richiesta Arp all'altro host e si osserva se i due host sono in grado di comunicare tramite ethernet (non dovrebbero essere in grado). Con il comando ping si osserva il ttl, se il ttl è 64 allora vuol dire che il collegamento tramite ethernet è possibile e la Vlan non funziona.
+
+    - SCRITTURA DEI COMANDI PER FARE NATTING: L'ordine dei parametri da passare ad iptables quando si effettua destination o source natting è importante e sarebbe meglio che rispettassi il seguente mostrado dai seguenti comandi:
+
+    iptables -t nat -A POSTROUTING -j SNAT -o eth1 -s 192.168.1.0/24 --to-source 1.1.1.1
+    iptables -t nat -A PREROUTING -j DNAT -i eth1 -d 1.1.1.1 -p tcp --dport 8080 --to-destination 192.168.1.0:8080
+
+    - IMPOSTARE ROTTE OPPORTUNE QUANDO EFFETTUO NATTING: Quando aggiungo regole do natting (soprattutto DNAT) devo anche andare ad aggiungere opportune regole di routing agli host esterni alle reti private (es. Ext) in modo che possa effettuare richieste ai router che provvederanno a fare nat.
+
+    - ESERCIZI SUL FIREWALL: Trvo abbastanza difficili gli esercizi sul firewall (li riesco a fare ma sono molto lento perchè sbaglio parecchio e devo correggermi), mi conviene esercitarmi su questi, soprattutto rifacendo la parte di firewalling delle simulazioni d'esame.

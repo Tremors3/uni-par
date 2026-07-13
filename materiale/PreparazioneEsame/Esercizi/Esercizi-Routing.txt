@@ -1,0 +1,42 @@
+
+## 3c1-routing-esercizio-consegna-pdf
+
+> Studio spazi di indirizzi delle sottoreti per l'esercizio "3c1-routing-esercizio-consegna-pdf".
+> LAN1 - 10.7.0.0 netmask 255.255.192.0
+> LAN2 - 10.7.?.? netmask 255.255.128.0
+> LAN3 - 10.7.?.? netmask 255.255.192.0
+
+-------------------------------------
+LAN1 - 10.7.0.0 netmask 255.255.192.0
+network: 10.7.0.0
+netmask: 255.255.192.0 / 18
+hostmin: 10.7.0.1
+hostmax: 10.7.63.254
+brdcast: 10.7.63.255
+-------------------------------------
+LAN2 - 10.7.?.? netmask 255.255.128.0
+network: 10.7.128.0
+netmask: 255.255.128.0 / 17
+hostmin: 10.7.128.1
+hostmax: 10.7.255.254
+brdcast: 10.7.255.255
+-------------------------------------
+LAN3 - 10.7.?.? netmask 255.255.192.0
+network: 10.7.64.0
+netmask: 255.255.255.192.0 / 18
+hostmin: 10.7.64.1
+hostmax: 10.7.127.254
+brdcast: 10.7.127.255
+-------------------------------------
+Node1_eth0 = 10.7.0.1   /18
+Node2_eth0 = 10.7.128.1 /17
+Node3_eth0 = 10.7.64.1  /18
+
+NodeG12_eth0 = 10.7.63.254  /18
+NodeG12_eth1 = 10.7.255.253 /17
+
+NodeG23_eth0 = 10.7.255.254 /17
+NodeG23_eth1 = 10.7.127.254 /18
+-------------------------------------
+aggrule: post-up route add -net 10.7.0.0/16
+-------------------------------------

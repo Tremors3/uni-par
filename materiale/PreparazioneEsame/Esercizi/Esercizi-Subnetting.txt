@@ -1,0 +1,129 @@
+
+> 1. Calcolare tutti i parametri delle subnet per gli indirizzi IP: 
+> a) 192.168.5.157  / 20
+> b) 192.168.5.157  / 28
+> c) 155.185.48.200 / 26
+
+netaddr: 192.168.5.157
+network: 192.168.0.0
+netmask: 255.255.240.0 / 20
+hostmin: 192.168.0.1
+hostmax: 192.168.15.254
+brdcast: 192.168.15.255
+
+netaddr: 192.168.5.157
+network: 192.168.144
+netmask: 255.255.5.240 / 28
+hostmin: 192.168.5.145
+hostmax: 192.168.5.158
+brdcast: 192.168.5.159
+
+netaddr: 155.185.48.200
+network: 155.185.48.192
+netmask: 255.255.255.192 / 26
+hostmin: 155.185.48.193
+hostmax: 155.185.48.254
+brdcast: 155.185.48.255
+
+> 2. Calcolare il CIDR, HostMin, HostMax e il numero di host, dati 
+> NetID = 192.168.40.0 e netmask = 255.255.252.0
+
+network: 192.168.40.0
+netmask: 255.255.252.0 / 22
+hostmin: 192.168.40.1
+hostmax: 192.168.43.254
+brdcast: 192.168.43.255
+hostnum: 2 ^ 10 - 2 = 1024 - 2 = 1022
+
+> 3. Trovare tutti i parametri della subnet sapendo che uno degli host ha 
+> indirizzo IP 10.51.45.3/14
+
+netaddr: 10.51.45.3
+network: 10.48.0.0
+netmask: 255.252.0.0 / 14
+hostmin: 10.48.0.1
+hostmax: 10.51.255.254
+brdcast: 10.51.255.255
+
+> 4. Organizzare in quattro subnet la rete 155.185.48.0/24, sapendo che una 
+> delle reti includerà un massimo 120 host, mentre le altre sono di 
+> dimensioni inferiori. Si richiede di sfruttare completamente il range di 
+> indirizzi, e non sovradimensionare inutilmente le subnet (suggerimento => 
+> 1/8 + 1/8 + 1/4 + 1/2 = 1).
+
+LAN1: 155.185.48.128 / 25
+LAN3: 155.185.48.64  / 26
+LAN2: 155.185.48.32  / 27
+LAN2: 155.185.48.0   / 27
+-------------------------
+network: 155.185.48.128 / 25
+hostmin: 155.185.48.129
+hostmax: 155.185.48.254
+brdcast: 155.185.48.255
+-------------------------
+network 155.185.48.64   / 26
+hostmin: 155.185.48.65
+hostmax: 155.185.48.126
+brdcast: 155.185.48.127
+-------------------------
+network: 155.185.48.32  / 27
+hostmin: 155.185.48.33
+hostmax: 155.185.48.62
+brdcast: 155.185.48.63
+-------------------------
+network: 155.185.48.0   / 27
+hostmin: 155.185.48.1
+hostmax: 155.185.48.30
+brdcast: 155.185.48.31
+
+> Quddividere la seguente rete in due sottoreti distinte: `192.168.0.0/23`; e successivamente suddividere le due sottoreti ottenute in quattro.
+
+First Network
+
+network: 192.168.0.0/24
+netmask: 255.255.255.0
+hostmin: 192.168.0.1
+hostmax: 192.168.0.254
+brdcast: 192.168.0.255
+
+Second Network
+
+network: 192.168.1.0/24
+netmask: 255.255.255.0
+hostmin: 192.168.1.1
+hostmax: 192.168.1.254
+brdcast: 192.168.1.255
+
+-------------------------
+
+First Network
+
+network: 192.168.0.0/25
+netmask: 255.255.255.128
+hostmin: 192.168.0.1
+hostmax: 192.168.0.126
+brdcast: 192.168.0.127
+
+Second Network
+
+network: 192.168.0.128/25
+netmask: 255.255.255.128
+hostmin: 192.168.0.129
+hostmax: 192.168.0.254
+brdcast: 192.168.0.255
+
+Third Network
+
+network: 192.168.1.0/25
+netmask: 255.255.255.128
+hostmin: 192.168.1.1
+hostmax: 192.168.1.126
+brdcast: 192.168.1.127
+
+Fourth Network
+
+network: 192.168.1.128/25
+netmask: 255.255.255.128
+hostmin: 192.168.1.129
+hostmax: 192.168.1.254
+brdcast: 192.168.1.255
