@@ -213,7 +213,7 @@ net.ipv4.ip_forward = 1
 ### CONFIGURAZIONE GW
 
 ```bash
-(GW) $ ifconfig eth0 up
+(GW) $ ifconfig eth1 up
 (GW) $ vim /etc/network/interfaces
 """
 auto eth0 eth1.40 eth2
